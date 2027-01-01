@@ -16,18 +16,13 @@
 
   <main class="container">
     <section class="card">
-      <h2>Consultar dados</h2>
+      <h2>BAIBOX IP LOOKUP</h2>
+      <p>Consulta de informações públicas de IP</p>
 
-      <label for="api">URL da API</label>
-      <input id="api" type="url" placeholder="https://api.exemplo.com/dados">
+<label for="ip">Endereço IP</label>
+<input id="ip" type="text" placeholder="Ex: 8.8.8.8">
 
-      <label for="param">Nome do parâmetro</label>
-      <input id="param" type="text" placeholder="Ex: busca">
-
-      <label for="termo">Termo da consulta</label>
-      <input id="termo" type="text" placeholder="Digite sua consulta">
-
-      <button onclick="consultar()">CONSULTAR</button>
+<button onclick="consultarIP()">CONSULTAR IP</button>
 
       <p id="status">Aguardando consulta...</p>
       <pre id="resultado"></pre>

@@ -1,5 +1,17 @@
 
-window.consultarIP = async function () {
+function mostrarFerramenta(id) {
+  document.querySelectorAll(".ferramenta").forEach(function (ferramenta) {
+    ferramenta.hidden = true;
+  });
+
+  const selecionada = document.getElementById(id);
+
+  if (selecionada) {
+    selecionada.hidden = false;
+  }
+}
+
+async function consultarIP() {
   const ip = document.getElementById("ip").value.trim();
   const status = document.getElementById("status");
   const resultado = document.getElementById("resultado");
@@ -21,7 +33,7 @@ window.consultarIP = async function () {
     const dados = await resposta.json();
 
     if (!resposta.ok || dados.success === false) {
-      throw new Error(dados.message || "Não foi possível consultar esse IP.");
+      throw new Error(dados.message || "Falha na consulta.");
     }
 
     resultado.textContent = JSON.stringify({
@@ -39,4 +51,24 @@ window.consultarIP = async function () {
   } catch (erro) {
     status.textContent = "Erro: " + erro.message;
   }
-};
+}
+
+function consultarEmail() {
+  document.getElementById("emailResultado").textContent =
+    "Análise de e-mail: módulo em preparação. Nenhum dado foi enviado.";
+}
+
+function consultarDominio() {
+  document.getElementById("domainResultado").textContent =
+    "Consulta de domínio: módulo em preparação.";
+}
+
+function consultarOSINT() {
+  document.getElementById("osintResultado").textContent =
+    "Pesquisa OSINT: use fontes públicas e informações autorizadas.";
+}
+
+function consultarLeaks() {
+  document.getElementById("leaksResultado").textContent =
+    "Verificação de vazamentos exige integração com um serviço autorizado.";
+}

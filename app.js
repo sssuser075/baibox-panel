@@ -1,3 +1,4 @@
+
 window.consultar = async function () {
   const api = document.getElementById("api").value.trim();
   const param = document.getElementById("param").value.trim();
@@ -10,11 +11,13 @@ window.consultar = async function () {
     return;
   }
 
+  let url;
+
   try {
-    const url = new URL(api);
+    url = new URL(api);
 
     if (url.protocol !== "https:") {
-      throw new Error("Use uma API HTTPS.");
+      throw new Error("A API precisa usar HTTPS.");
     }
 
     url.searchParams.set(param, termo);
@@ -25,12 +28,14 @@ window.consultar = async function () {
     const dados = await resposta.json();
 
     if (!resposta.ok) {
-      throw new Error("Erro na consulta: " + resposta.status);
+      throw new Error("Erro HTTP: " + resposta.status);
     }
 
     status.textContent = "Consulta concluída!";
     resultado.textContent = JSON.stringify(dados, null, 2);
+
   } catch (erro) {
     status.textContent = "Erro: " + erro.message;
+    resultado.textContent = "";
   }
 };

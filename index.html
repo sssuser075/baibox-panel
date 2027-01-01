@@ -1,99 +1,39 @@
-#
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BAIBOX PANEL</title>
-<style>
-*{box-sizing:border-box}
-body{
-margin:0;background:#090b10;color:white;
-font-family:Arial,sans-serif;padding:20px
-}
-header{padding:20px 0;border-bottom:1px solid #292d38}
-h1{color:#ff4057;letter-spacing:2px}
-h2{font-size:19px}
-.card{
-background:#151923;border:1px solid #292f3d;
-border-radius:14px;padding:20px;margin-top:20px
-}
-input{
-width:100%;padding:14px;background:#090d15;
-border:1px solid #444;color:white;
-border-radius:8px;margin:10px 0
-}
-button{
-background:#ff4057;color:white;border:0;
-padding:14px;border-radius:8px;
-font-weight:bold;width:100%;margin-top:8px
-}
-pre{
-white-space:pre-wrap;overflow-wrap:anywhere;
-background:#080a0e;padding:12px;
-border-radius:8px;color:#8ce5b9
-}
-small{color:#9299a8}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAIBOX PANEL</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<h1>BAIBOX PANEL</h1>
-<small>PAINEL DE CONSULTAS API</small>
-</header>
 
-<div class="card">
-<h2>⌕ Consultar API</h2>
-<p>Pesquise informações em uma API autorizada.</p>
+  <header>
+    <h1>BAIBOX PANEL</h1>
+    <p>Painel de consultas</p>
+  </header>
 
-<label>Endereço da API</label>
-<input id="api" placeholder="https://api.exemplo.com/search">
+  <main class="container">
+    <section class="card">
+      <h2>Consultar dados</h2>
 
-<label>Parâmetro de pesquisa</label>
-<input id="param" value="q">
+      <label for="api">URL da API</label>
+      <input id="api" type="url" placeholder="https://api.exemplo.com/dados">
 
-<label>O que deseja pesquisar?</label>
-<input id="termo" placeholder="Digite sua pesquisa">
+      <label for="param">Nome do parâmetro</label>
+      <input id="param" type="text" placeholder="Ex: busca">
 
-<button onclick="consultar()">CONSULTAR</button>
-<p id="status">Aguardando consulta...</p>
-<pre id="resultado"></pre>
-</div>
+      <label for="termo">Termo da consulta</label>
+      <input id="termo" type="text" placeholder="Digite sua consulta">
 
-<div class="card">
-<h2>Sobre o painel</h2>
-<p>BAIBOX PANEL — Sistema de consultas por APIs.</p>
-<small>Versão 1.0</small>
-</div>
+      <button onclick="consultar()">CONSULTAR</button>
 
-<script>
-async function consultar(){
-const api=document.getElementById("api").value.trim();
-const param=document.getElementById("param").value.trim();
-const termo=document.getElementById("termo").value.trim();
-const status=document.getElementById("status");
-const resultado=document.getElementById("resultado");
+      <p id="status">Aguardando consulta...</p>
+      <pre id="resultado"></pre>
+    </section>
+  </main>
 
-try{
-const url=new URL(api);
-if(url.protocol!=="https:"){
-throw new Error("Use um endereço HTTPS.");
-}
-if(param && termo){
-url.searchParams.set(param,termo);
-}
-status.textContent="Consultando...";
-resultado.textContent="";
-
-const resposta=await fetch(url);
-if(!resposta.ok) throw new Error("Erro HTTP "+resposta.status);
-const dados=await resposta.json();
-
-resultado.textContent=JSON.stringify(dados,null,2);
-status.textContent="Consulta realizada!";
-}catch(e){
-status.textContent="Erro: "+e.message;
-}
-}<script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

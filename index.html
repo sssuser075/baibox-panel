@@ -9,32 +9,69 @@
 </head>
 <body>
 
-  <header>
-    <h1>BAIBOX PANEL</h1>
-    <p>Painel de consultas</p>
-  </header>
+<header>
+  <h1>BAIBOX PANEL</h1>
+  <p>Painel de investigação digital</p>
+</header>
+
 <nav class="menu">
-  <button onclick="mostrarFerramenta('ip')">IP LOOKUP</button>
+  <button onclick="mostrarFerramenta('tool-ip')">IP LOOKUP</button>
   <button onclick="mostrarFerramenta('email')">EMAIL LOOKUP</button>
   <button onclick="mostrarFerramenta('domain')">DOMAIN LOOKUP</button>
   <button onclick="mostrarFerramenta('osint')">OSINT</button>
   <button onclick="mostrarFerramenta('leaks')">LEAK CHECK</button>
 </nav>
-  <main class="container">
-    <section class="card">
-      <h2>BAIBOX IP LOOKUP</h2>
-      <p>Consulta de informações públicas de IP</p>
 
-<label for="ip">Endereço IP</label>
-<input id="ip" type="text" placeholder="Ex: 8.8.8.8">
+<main class="container">
 
-<button onclick="consultarIP()">CONSULTAR IP</button>
+  <section class="card ferramenta" id="tool-ip">
+    <h2>BAIBOX IP LOOKUP</h2>
+    <p>Consulta de informações públicas de IP</p>
+    <label for="ip">Endereço IP</label>
+    <input id="ip" type="text" placeholder="Ex: 8.8.8.8">
+    <button onclick="consultarIP()">CONSULTAR IP</button>
+    <p id="status">Aguardando consulta...</p>
+    <pre id="resultado"></pre>
+  </section>
 
-      <p id="status">Aguardando consulta...</p>
-      <pre id="resultado"></pre>
-    </section>
-  </main>
+  <section class="card ferramenta" id="email" hidden>
+    <h2>EMAIL LOOKUP</h2>
+    <p>Análise pública de e-mails</p>
+    <label for="emailInput">E-mail</label>
+    <input id="emailInput" type="email" placeholder="Digite um e-mail">
+    <button onclick="consultarEmail()">ANALISAR E-MAIL</button>
+    <pre id="emailResultado"></pre>
+  </section>
 
-  <script src="app.js"></script>
+  <section class="card ferramenta" id="domain" hidden>
+    <h2>DOMAIN LOOKUP</h2>
+    <p>Consulta pública de domínios</p>
+    <label for="domainInput">Domínio</label>
+    <input id="domainInput" type="text" placeholder="exemplo.com">
+    <button onclick="consultarDominio()">CONSULTAR DOMÍNIO</button>
+    <pre id="domainResultado"></pre>
+  </section>
+
+  <section class="card ferramenta" id="osint" hidden>
+    <h2>OSINT</h2>
+    <p>Pesquisa de informações públicas</p>
+    <label for="osintInput">Termo de pesquisa</label>
+    <input id="osintInput" type="text" placeholder="Digite um termo público">
+    <button onclick="consultarOSINT()">PESQUISAR</button>
+    <pre id="osintResultado"></pre>
+  </section>
+
+  <section class="card ferramenta" id="leaks" hidden>
+    <h2>LEAK CHECK</h2>
+    <p>Verificação por serviços autorizados</p>
+    <label for="leaksInput">E-mail</label>
+    <input id="leaksInput" type="email" placeholder="Seu e-mail">
+    <button onclick="consultarLeaks()">VERIFICAR</button>
+    <pre id="leaksResultado"></pre>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
 </body>
 </html>
